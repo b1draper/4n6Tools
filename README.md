@@ -357,3 +357,96 @@ Here you will leverage the hydra to try and break into the webserver using the `
 
 ## Linux Changing File Ownership using Chown
 *(Notes section placeholder in original document)*
+
+
+## Memory Analysis
+
+Analysis with MemProcFS – 
+https://github.com/ufrisk/MemProcFS
+
+MemProcFS is an easy and convenient way of viewing physical memory as files in a virtual file system.
+Easy trivial point and click memory analysis without the need for complicated command line arguments! Access memory content and artifacts via files in a mounted virtual file system or via a feature rich application library to include in your own projects!<br>
+Analyze memory dump files, live memory via DumpIt or WinPMEM, live memory in read-write mode from virtual machines or from PCILeech FPGA hardware devices!
+Windows<br>
+Mounting the file system requires the Dokany file system library to be installed. Please download and install the latest version of Dokany version 2 at: https://github.com/dokan-dev/dokany/releases/latest<br>
+To capture live memory (without PCILeech FPGA hardware) download DumpIt and start MemProcFS via DumpIt /LIVEKD mode. Alternatively, get WinPMEM by downloading the most recent signed WinPMEM driver and place it alongside MemProcFS - detailed instructions in the LeechCore Wiki.<br>
+PCILeech FPGA will require hardware as well as FTD3XX.dll to be dropped alongside the MemProcFS binaries. Please check out the LeechCore project for instructions.
+<br>
+Examples:<br>
+Start MemProcFS from the command line - possibly by using one of the examples below.
+Or register the memory dump file extension with MemProcFS.exe so that the file system is automatically mounted when double-clicking on a memory dump file!
+●	mount the memory dump file as default M:
+ memprocfs.exe -device c:\temp\win10x64-dump.raw
+●	mount the memory dump file as default M: with extra verbosity:
+ memprocfs.exe -device c:\temp\win10x64-dump.raw -v
+●	mount the memory dump file as default M: and start forensics mode:
+ memprocfs.exe -device c:\temp\win10x64-dump.raw -forensic 1
+●	mount the memory dump file as default M: and start forensics mode with a yara scan:
+ memprocfs.exe -device c:\temp\win10x64-dump.raw -forensic 1 -forensic-yara-rules c:\yara\rules\windows_malware_index.yar
+●	mount the memory dump file as /home/pi/mnt/ on Linux:
+ ./memprocfs -mount /home/pi/linux -device /dumps/win10x64-dump.raw
+●	mount the memory dump file as S:
+ memprocfs.exe -mount s -device c:\temp\win10x64-dump.raw
+●	mount live target memory, in read-only mode, with WinPMEM driver:
+ memprocfs.exe -device pmem
+●	mount live target memory, in read/write mode, with PCILeech FPGA memory acquisition device:
+ memprocfs.exe -device fpga -memmap auto
+●	mount a memory dump with a corresponding page files:
+ memprocfs.exe -device unknown-x64-dump.raw -pagefile0 pagefile.sys -pagefile1 swapfile.sys
+
+
+memprocfs.exe -mount m -device "F:\CFSR-Exam\Media\CFSR-Certfication-Run-1\ACME7A-192.168.118.219-Run-1\ACME7A-RAM.dd" -v -vv –forensic 4
+
+c:\forens~1\Memprocfs\memprocfs -mount o -device win7-32-nromanoff-memory-raw -v -forensic 4
+
+
+MemProcFS-Analyzer
+https://github.com/evild3ad/MemProcFS-Analyzer
+
+
+MemProcFS-Analyzer.ps1 is a PowerShell script utilized to simplify the usage of MemProcFS and to optimize your memory analysis workflow.
+MemProcFS - The Memory Process File System by Ulf Frisk
+ https://github.com/ufrisk/MemProcFS
+Features:
+●	Fast and easy memory analysis!
+●	You can mount a memory snapshot (Raw Physical Memory Dump or Microsoft Crash Dump) like a disk image and handle the memory compression feature on Windows
+●	Auto-Install of MemProcFS, AmcacheParser, AppCompatCacheParser, Elasticsearch, entropy, EvtxECmd, ImportExcel, IPinfo CLI, jq, Kibana, lnk_parser, RECmd, SBECmd, xsv, YARA, and Zircolite
+●	Auto-Update of MemProcFS, AmcacheParser, AppCompatCacheParser, Elasticsearch, entropy, EvtxECmd (incl. Maps), ImportExcel, IPinfo CLI, jq, Kibana, lnk_parser, RECmd, SBECmd, xsv, YARA, and Zircolite
+●	Update-Info when there's a new version of ClamAV or a new Dokany File System Library Bundle available
+●	Pagefile Support
+●	OS Fingerprinting
+●	Scan w/ Custom YARA rules (incl. 318 rules by e.g. Chronicle and Elastic Security)
+●	Multi-Threaded scan w/ ClamAV for Windows
+●	Collection of infected files detected by ClamAV for further analysis (PW: infected)
+●	Collection of injected modules detected by MemProcFS PE_INJECT for further analysis (PW: infected)
+●	Extracting IPv4/IPv6
+●	IP2ASN Mapping and GeoIP w/ IPinfo CLI → Get your token for free at https://ipinfo.io/signup
+●	Checking for Suspicious Port Numbers
+●	Process Tree (TreeView) including complete Process Call Chain (Special thanks to Dominik Schmidt)
+●	Checking Processes for Unusual Parent-Child Relationships and Number of Instances
+●	Checking Processes for Unusual User Context
+●	Checking for Process Path Masquerading and Process Name Masquerading (Damerau Levenshtein Distance)
+●	Web Browser History (Google Chrome, Microsoft Edge and Firefox)
+●	Extracting Windows Event Log Files and processing w/ EvtxECmd → Timeline Explorer (EZTools by Eric Zimmerman)
+●	Event Log Overview
+●	Processing Windows Event Logs w/ Zircolite - A standalone SIGMA-based detection tool for EVTX
+●	Analyzing extracted Amcache.hve w/ Amcacheparser (EZTools by Eric Zimmerman)
+●	Analyzing Application Compatibility Cache aka ShimCache w/ AppCompatcacheParser (EZTools by Eric Zimmerman)
+●	Analyzing Syscache w/ RECmd (EZTools by Eric Zimmerman)
+●	Analyzing UserAssist Artifacts w/ RECmd (EZTools by Eric Zimmerman)
+●	Analyzing ShellBags Artifacts w/ RECmd (EZTools by Eric Zimmerman)
+●	Simple Prefetch View (based on Forensic Timeline)
+●	Analyzing Auto-Start Extensibility Points (ASEPs) w/ RECmd (EZTools by Eric Zimmerman)
+●	Analyzing RecentDocs, Office Trusted Document w/ RECmd (EZTools by Eric Zimmerman)
+●	Analyzing Registry w/ Kroll RECmd Batch File (Kroll Batch File by Andrew Rathbun)
+●	Analyzing Metadata of Recovered Process Modules (experimental)
+●	Extracting Windows Shortcut Files (LNK)
+●	Hunting Malicious Windows Shortcut Files (LNK)
+●	Integration of PowerShell module ImportExcel by Doug Finke
+●	CSV output data for analysis w/ Timeline Explorer (e.g. timeline-reverse.csv, findevil.csv, web.csv)
+●	Collecting Evidence Files (Secure Archive Container → PW: MemProcFS)
+●	and much more
+Download
+Download the latest version of MemProcFS-Analyzer from the Releases section.
+Usage
+
