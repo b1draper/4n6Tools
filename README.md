@@ -25,7 +25,7 @@ The best way to use the document is to “search” for key terms relating to wh
 | 8. [Open-VM-Tools](#open-vm-tools) | 18. [Password brute forcing with Hydra](#password-brute-forcing-with-hydra) |
 | 9. [How to Mount Network Locations](#how-to-mount-network-locations) | 19. [Linux Changing File Permissions using Chmod](#linux-changing-file-permissions-using-chmod) |
 | 10. [Setting Time In Linux](#setting-time-in-linux) | 20. [Linux Changing File Ownership using Chown](#linux-changing-file-ownership-using-chown) |
-
+| 21. [Memory Analysis](#memory-analysis)
 ---
 
 Several of the tools listed below reference using relative paths for the command syntax. To make the reference syntax function at a command prompt the Windows path statement needs to be modified to include these additional directory search locations. As a shortcut the PATH statement can be modified at the command prompt as shown below.
@@ -365,7 +365,7 @@ Analysis with MemProcFS –
 https://github.com/ufrisk/MemProcFS
 
 MemProcFS is an easy and convenient way of viewing physical memory as files in a virtual file system.
-Easy trivial point and click memory analysis without the need for complicated command line arguments! Access memory content and artifacts via files in a mounted virtual file system or via a feature rich application library to include in your own projects!<br>
+Easy trivial point and click memory analysis without the need for complicated command line arguments! Access memory content and artifacts via files in a mounted virtual file system or via a feature rich application library to include in your own projects!<p>
 Analyze memory dump files, live memory via DumpIt or WinPMEM, live memory in read-write mode from virtual machines or from PCILeech FPGA hardware devices!
 Windows<br>
 Mounting the file system requires the Dokany file system library to be installed. Please download and install the latest version of Dokany version 2 at: https://github.com/dokan-dev/dokany/releases/latest<br>
