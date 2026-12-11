@@ -361,92 +361,977 @@ Here you will leverage the hydra to try and break into the webserver using the `
 
 ## Memory Analysis
 
-Analysis with MemProcFS – 
+Markdown
+
+# Memory Analysis
+
+## Analysis with MemProcFS
+
 https://github.com/ufrisk/MemProcFS
 
 MemProcFS is an easy and convenient way of viewing physical memory as files in a virtual file system.
-Easy trivial point and click memory analysis without the need for complicated command line arguments! Access memory content and artifacts via files in a mounted virtual file system or via a feature rich application library to include in your own projects!<p>
-Analyze memory dump files, live memory via DumpIt or WinPMEM, live memory in read-write mode from virtual machines or from PCILeech FPGA hardware devices!
-Windows<br>
-Mounting the file system requires the Dokany file system library to be installed. Please download and install the latest version of Dokany version 2 at: https://github.com/dokan-dev/dokany/releases/latest<br>
-To capture live memory (without PCILeech FPGA hardware) download DumpIt and start MemProcFS via DumpIt /LIVEKD mode. Alternatively, get WinPMEM by downloading the most recent signed WinPMEM driver and place it alongside MemProcFS - detailed instructions in the LeechCore Wiki.<br>
-PCILeech FPGA will require hardware as well as FTD3XX.dll to be dropped alongside the MemProcFS binaries. Please check out the LeechCore project for instructions.
-<br>
-Examples:<br>
-Start MemProcFS from the command line - possibly by using one of the examples below.
-Or register the memory dump file extension with MemProcFS.exe so that the file system is automatically mounted when double-clicking on a memory dump file!
-●	mount the memory dump file as default M:
- memprocfs.exe -device c:\temp\win10x64-dump.raw
-●	mount the memory dump file as default M: with extra verbosity:
- memprocfs.exe -device c:\temp\win10x64-dump.raw -v
-●	mount the memory dump file as default M: and start forensics mode:
- memprocfs.exe -device c:\temp\win10x64-dump.raw -forensic 1
-●	mount the memory dump file as default M: and start forensics mode with a yara scan:
- memprocfs.exe -device c:\temp\win10x64-dump.raw -forensic 1 -forensic-yara-rules c:\yara\rules\windows_malware_index.yar
-●	mount the memory dump file as /home/pi/mnt/ on Linux:
- ./memprocfs -mount /home/pi/linux -device /dumps/win10x64-dump.raw
-●	mount the memory dump file as S:
- memprocfs.exe -mount s -device c:\temp\win10x64-dump.raw
-●	mount live target memory, in read-only mode, with WinPMEM driver:
- memprocfs.exe -device pmem
-●	mount live target memory, in read/write mode, with PCILeech FPGA memory acquisition device:
- memprocfs.exe -device fpga -memmap auto
-●	mount a memory dump with a corresponding page files:
- memprocfs.exe -device unknown-x64-dump.raw -pagefile0 pagefile.sys -pagefile1 swapfile.sys
 
+Easy trivial point and click memory analysis without the need for complicated command line arguments! Access memory content and artifacts via files in a mounted virtual file system or via a feature rich application library to include in your own projects!
+
+Analyze memory dump files, live memory via DumpIt or WinPMEM, live memory in read-write mode from virtual machines or from PCILeech FPGA hardware devices!
+
+### Windows
+
+Mounting the file system requires the Dokany file system library to be installed. Please download and install the latest version of Dokany version 2 at: https://github.com/dokan-dev/dokany/releases/latest
+
+To capture live memory (without PCILeech FPGA hardware) download DumpIt and start MemProcFS via DumpIt /LIVEKD mode. Alternatively, get WinPMEM by downloading the most recent signed WinPMEM driver and place it alongside MemProcFS - detailed instructions in the LeechCore Wiki.
+
+PCILeech FPGA will require hardware as well as `FTD3XX.dll` to be dropped alongside the MemProcFS binaries. Please check out the LeechCore project for instructions.
+
+### Examples
+
+Start MemProcFS from the command line - possibly by using one of the examples below.
+Or register the memory dump file extension with `MemProcFS.exe` so that the file system is automatically mounted when double-clicking on a memory dump file!
+
+* Mount the memory dump file as default `M:`:
+  ```cmd
+  memprocfs.exe -device c:\temp\win10x64-dump.raw
+
+    Mount the memory dump file as default M: with extra verbosity:
+    DOS
+
+    memprocfs.exe -device c:\temp\win10x64-dump.raw -v
+
+    Mount the memory dump file as default M: and start forensics mode:
+    DOS
+
+    memprocfs.exe -device c:\temp\win10x64-dump.raw -forensic 1
+
+    Mount the memory dump file as default M: and start forensics mode with a yara scan:
+    DOS
+
+    memprocfs.exe -device c:\temp\win10x64-dump.raw -forensic 1 -forensic-yara-rules c:\yara\rules\windows_malware_index.yar
+
+    Mount the memory dump file as /home/pi/mnt/ on Linux:
+    Bash
+
+    ./memprocfs -mount /home/pi/linux -device /dumps/win10x64-dump.raw
+
+    Mount the memory dump file as S::
+    DOS
+
+    memprocfs.exe -mount s -device c:\temp\win10x64-dump.raw
+
+    Mount live target memory, in read-only mode, with WinPMEM driver:
+    DOS
+
+    memprocfs.exe -device pmem
+
+    Mount live target memory, in read/write mode, with PCILeech FPGA memory acquisition device:
+    DOS
+
+    memprocfs.exe -device fpga -memmap auto
+
+    Mount a memory dump with a corresponding page files:
+    DOS
+
+    memprocfs.exe -device unknown-x64-dump.raw -pagefile0 pagefile.sys -pagefile1 swapfile.sys
+
+DOS
 
 memprocfs.exe -mount m -device "F:\CFSR-Exam\Media\CFSR-Certfication-Run-1\ACME7A-192.168.118.219-Run-1\ACME7A-RAM.dd" -v -vv –forensic 4
 
+DOS
+
 c:\forens~1\Memprocfs\memprocfs -mount o -device win7-32-nromanoff-memory-raw -v -forensic 4
 
-
 MemProcFS-Analyzer
+
 https://github.com/evild3ad/MemProcFS-Analyzer
 
-
 MemProcFS-Analyzer.ps1 is a PowerShell script utilized to simplify the usage of MemProcFS and to optimize your memory analysis workflow.
+
 MemProcFS - The Memory Process File System by Ulf Frisk
- https://github.com/ufrisk/MemProcFS
-Features:
-●	Fast and easy memory analysis!
-●	You can mount a memory snapshot (Raw Physical Memory Dump or Microsoft Crash Dump) like a disk image and handle the memory compression feature on Windows
-●	Auto-Install of MemProcFS, AmcacheParser, AppCompatCacheParser, Elasticsearch, entropy, EvtxECmd, ImportExcel, IPinfo CLI, jq, Kibana, lnk_parser, RECmd, SBECmd, xsv, YARA, and Zircolite
-●	Auto-Update of MemProcFS, AmcacheParser, AppCompatCacheParser, Elasticsearch, entropy, EvtxECmd (incl. Maps), ImportExcel, IPinfo CLI, jq, Kibana, lnk_parser, RECmd, SBECmd, xsv, YARA, and Zircolite
-●	Update-Info when there's a new version of ClamAV or a new Dokany File System Library Bundle available
-●	Pagefile Support
-●	OS Fingerprinting
-●	Scan w/ Custom YARA rules (incl. 318 rules by e.g. Chronicle and Elastic Security)
-●	Multi-Threaded scan w/ ClamAV for Windows
-●	Collection of infected files detected by ClamAV for further analysis (PW: infected)
-●	Collection of injected modules detected by MemProcFS PE_INJECT for further analysis (PW: infected)
-●	Extracting IPv4/IPv6
-●	IP2ASN Mapping and GeoIP w/ IPinfo CLI → Get your token for free at https://ipinfo.io/signup
-●	Checking for Suspicious Port Numbers
-●	Process Tree (TreeView) including complete Process Call Chain (Special thanks to Dominik Schmidt)
-●	Checking Processes for Unusual Parent-Child Relationships and Number of Instances
-●	Checking Processes for Unusual User Context
-●	Checking for Process Path Masquerading and Process Name Masquerading (Damerau Levenshtein Distance)
-●	Web Browser History (Google Chrome, Microsoft Edge and Firefox)
-●	Extracting Windows Event Log Files and processing w/ EvtxECmd → Timeline Explorer (EZTools by Eric Zimmerman)
-●	Event Log Overview
-●	Processing Windows Event Logs w/ Zircolite - A standalone SIGMA-based detection tool for EVTX
-●	Analyzing extracted Amcache.hve w/ Amcacheparser (EZTools by Eric Zimmerman)
-●	Analyzing Application Compatibility Cache aka ShimCache w/ AppCompatcacheParser (EZTools by Eric Zimmerman)
-●	Analyzing Syscache w/ RECmd (EZTools by Eric Zimmerman)
-●	Analyzing UserAssist Artifacts w/ RECmd (EZTools by Eric Zimmerman)
-●	Analyzing ShellBags Artifacts w/ RECmd (EZTools by Eric Zimmerman)
-●	Simple Prefetch View (based on Forensic Timeline)
-●	Analyzing Auto-Start Extensibility Points (ASEPs) w/ RECmd (EZTools by Eric Zimmerman)
-●	Analyzing RecentDocs, Office Trusted Document w/ RECmd (EZTools by Eric Zimmerman)
-●	Analyzing Registry w/ Kroll RECmd Batch File (Kroll Batch File by Andrew Rathbun)
-●	Analyzing Metadata of Recovered Process Modules (experimental)
-●	Extracting Windows Shortcut Files (LNK)
-●	Hunting Malicious Windows Shortcut Files (LNK)
-●	Integration of PowerShell module ImportExcel by Doug Finke
-●	CSV output data for analysis w/ Timeline Explorer (e.g. timeline-reverse.csv, findevil.csv, web.csv)
-●	Collecting Evidence Files (Secure Archive Container → PW: MemProcFS)
-●	and much more
+
+https://github.com/ufrisk/MemProcFS
+Features
+
+    Fast and easy memory analysis!
+
+    You can mount a memory snapshot (Raw Physical Memory Dump or Microsoft Crash Dump) like a disk image and handle the memory compression feature on Windows
+
+    Auto-Install of MemProcFS, AmcacheParser, AppCompatCacheParser, Elasticsearch, entropy, EvtxECmd, ImportExcel, IPinfo CLI, jq, Kibana, lnk_parser, RECmd, SBECmd, xsv, YARA, and Zircolite
+
+    Auto-Update of MemProcFS, AmcacheParser, AppCompatCacheParser, Elasticsearch, entropy, EvtxECmd (incl. Maps), ImportExcel, IPinfo CLI, jq, Kibana, lnk_parser, RECmd, SBECmd, xsv, YARA, and Zircolite
+
+    Update-Info when there's a new version of ClamAV or a new Dokany File System Library Bundle available
+
+    Pagefile Support
+
+    OS Fingerprinting
+
+    Scan w/ Custom YARA rules (incl. 318 rules by e.g. Chronicle and Elastic Security)
+
+    Multi-Threaded scan w/ ClamAV for Windows
+
+    Collection of infected files detected by ClamAV for further analysis (PW: infected)
+
+    Collection of injected modules detected by MemProcFS PE_INJECT for further analysis (PW: infected)
+
+    Extracting IPv4/IPv6
+
+    IP2ASN Mapping and GeoIP w/ IPinfo CLI → Get your token for free at https://ipinfo.io/signup
+
+    Checking for Suspicious Port Numbers
+
+    Process Tree (TreeView) including complete Process Call Chain (Special thanks to Dominik Schmidt)
+
+    Checking Processes for Unusual Parent-Child Relationships and Number of Instances
+
+    Checking Processes for Unusual User Context
+
+    Checking for Process Path Masquerading and Process Name Masquerading (Damerau Levenshtein Distance)
+
+    Web Browser History (Google Chrome, Microsoft Edge and Firefox)
+
+    Extracting Windows Event Log Files and processing w/ EvtxECmd → Timeline Explorer (EZTools by Eric Zimmerman)
+
+    Event Log Overview
+
+    Processing Windows Event Logs w/ Zircolite - A standalone SIGMA-based detection tool for EVTX
+
+    Analyzing extracted Amcache.hve w/ Amcacheparser (EZTools by Eric Zimmerman)
+
+    Analyzing Application Compatibility Cache aka ShimCache w/ AppCompatcacheParser (EZTools by Eric Zimmerman)
+
+    Analyzing Syscache w/ RECmd (EZTools by Eric Zimmerman)
+
+    Analyzing UserAssist Artifacts w/ RECmd (EZTools by Eric Zimmerman)
+
+    Analyzing ShellBags Artifacts w/ RECmd (EZTools by Eric Zimmerman)
+
+    Simple Prefetch View (based on Forensic Timeline)
+
+    Analyzing Auto-Start Extensibility Points (ASEPs) w/ RECmd (EZTools by Eric Zimmerman)
+
+    Analyzing RecentDocs, Office Trusted Document w/ RECmd (EZTools by Eric Zimmerman)
+
+    Analyzing Registry w/ Kroll RECmd Batch File (Kroll Batch File by Andrew Rathbun)
+
+    Analyzing Metadata of Recovered Process Modules (experimental)
+
+    Extracting Windows Shortcut Files (LNK)
+
+    Hunting Malicious Windows Shortcut Files (LNK)
+
+    Integration of PowerShell module ImportExcel by Doug Finke
+
+    CSV output data for analysis w/ Timeline Explorer (e.g. timeline-reverse.csv, findevil.csv, web.csv)
+
+    Collecting Evidence Files (Secure Archive Container → PW: MemProcFS)
+
+    and much more
+
 Download
+
 Download the latest version of MemProcFS-Analyzer from the Releases section.
 Usage
+
+Launch Windows PowerShell (or Windows PowerShell ISE or Visual Studio Code w/ PSVersion: 5.1) as Administrator and open/run MemProcFS-Analyzer.ps1.
+
+    Screenshot Placeholder: Fig 1: Select your Memory Snapshot and select your pagefile.sys (Optional) — drag and drop image here
+
+    Screenshot Placeholder: Fig 2: MemProcFS-Analyzer auto-installs dependencies (First Run) — drag and drop image here
+
+    Screenshot Placeholder: Fig 3: Accept Terms of Use (First Run) — drag and drop image here
+
+    Screenshot Placeholder: Fig 4: If you find MemProcFS useful, please become a sponsor at: https://github.com/sponsors/ufrisk — drag and drop image here
+
+    Screenshot Placeholder: Fig 5: You can investigate the mounted memory dump by exploring drive letter — drag and drop image here
+
+    Screenshot Placeholder: Fig 6: MemProcFS-Analyzer checks for updates (Second Run) — drag and drop image here
+
+    Note: It's recommended to uncomment/disable the "Updater" function after installation. Check out the "Main" in the bottom of the script.
+
+    Screenshot Placeholder: Fig 7: FindEvil feature and additional analytics — drag and drop image here
+
+    Screenshot Placeholder: Fig 8: Processes — drag and drop image here
+
+    Screenshot Placeholder: Fig 9: Running and Exited Processes — drag and drop image here
+
+    Screenshot Placeholder: Fig 10: Process Tree (GUI) — drag and drop image here
+
+    Screenshot Placeholder: Fig 11: Checking Process Tree (to find anomalies) — drag and drop image here
+
+    Screenshot Placeholder: Fig 12: Process Tree: Alert Messages w/ Process Call Chain — drag and drop image here
+
+    Screenshot Placeholder: Fig 13: Process Tree: Properties View → Double-Click on a process or alert message — drag and drop image here
+
+    Screenshot Placeholder: Fig 14: GeoIP w/ IPinfo.io — drag and drop image here
+
+    Screenshot Placeholder: Fig 15: Map IPs w/ IPinfo.io — drag and drop image here
+
+    Screenshot Placeholder: Fig 16: Processing Windows Event Logs (EVTX) — drag and drop image here
+
+    Screenshot Placeholder: Fig 17: Zircolite - A standalone SIGMA-based detection tool for EVTX (Mini-GUI) — drag and drop image here
+
+    Screenshot Placeholder: Fig 18: Processing extracted Amcache.hve → XLSX — drag and drop image here
+
+    Screenshot Placeholder: Fig 19: Processing ShimCache → XLSX — drag and drop image here
+
+    Screenshot Placeholder: Fig 20: Analyze CSV output w/ Timeline Explorer (TLE) — drag and drop image here
+
+    Screenshot Placeholder: Fig 21: ELK Import — drag and drop image here
+
+    Screenshot Placeholder: Fig 22: Happy ELK Hunting! — drag and drop image here
+
+    Screenshot Placeholder: Fig 23: Multi-Threaded ClamAV Scan to help you finding evil! ;-) — drag and drop image here
+
+    Screenshot Placeholder: Fig 24: Press OK to shutdown MemProcFS and Elastisearch/Kibana — drag and drop image here
+
+    Screenshot Placeholder: Fig 25: Secure Archive Container (PW: MemProcFS) — drag and drop image here
+
+Introduction MemProcFS and Memory Forensics
+
+Check out Super Easy Memory Forensics by Hiroshi Suzuki and Hisao Nashiwa.
+Prerequisites
+
+    Download and install the latest Dokany Library Bundle → DokanSetup.exe https://github.com/dokan-dev/dokany/releases/latest
+
+    Download and install the latest .NET 6 Desktop Runtime (Requirement for EZTools) https://dotnet.microsoft.com/en-us/download/dotnet/6.0
+
+    Download and install the latest Windows package of ClamAV. https://www.clamav.net/downloads#otherversions
+
+First Time Set-Up of ClamAV
+
+Launch Windows PowerShell console as Administrator.
+PowerShell
+
+cd "C:\Program Files\ClamAV"
+copy .\conf_examples\freshclam.conf.sample .\freshclam.conf
+copy .\conf_examples\clamd.conf.sample .\clamd.conf
+
+    write.exe .\freshclam.conf → Comment or remove the line that says "Example".
+
+    write.exe .\clamd.conf → Comment or remove the line that says "Example".
+
+https://docs.clamav.net/manual/Usage/Configuration.html#windows
+Optimize ClamAV scan speed performance (30% faster)
+
+Open "C:\Program Files\ClamAV\clamd.conf" with your text editor and search for: "Don't scan files and directories matching regex"
+Plaintext
+
+ExcludePath "\\heaps\\"
+ExcludePath "\\handles\\"
+ExcludePath "\\memmap\\vad-v\\"
+ExcludePath "\\sys\\pool\\"
+
+Additional Setup Steps
+
+    Create your free IPinfo account [approx. 1-2 min] https://ipinfo.io/signup?ref=cli. Open "MemProcFS-Analyzer.ps1" with your text editor, search for "Please insert your Access Token here" and copy/paste your access token.
+
+    Install the NuGet package provider for PowerShell. Check if NuGet is available in the package providers by running the following command:
+    PowerShell
+
+    Get-PackageProvider -ListAvailable
+
+    If NuGet is not installed on your system yet, you have to install it:
+    PowerShell
+
+    Install-PackageProvider -Name NuGet -Force
+
+    Make sure to comment/uncomment (selectively enable or disable) the functions you want to play with (Elasticsearch and ELKImport are disabled by default). Check out the "Main" in the bottom of the script.
+
+Done! 😃
+Notes
+
+    Turn off your antivirus protection temporarily or better exclude your MemProcFS-Analyzer directory from scanning.
+
+    Elasticsearch Tips (add notes as needed)
+
+Volatility
+Quick IOC Wins (Get the files, dump the files, scan the files)
+
+Firstly, make a dump directory:
+Bash
+
+mkdir dump
+
+Conduct the following steps and scan the exported files with AV:
+Order	Command	Description
+1	vol.py -f <imagename> --profile <profile> procdump --dump-dir=<DUMPFILEDIR>	Dumps the running processes
+2	vol.py -f <imagename> --profile <profile> dlldump --dump-dir=<DUMPFILEDIR>	Dumps called DLL's from processes
+3	vol.py -f <imagename> --profile <profile> moddump --dump-dir=<DUMPFILEDIR>	Dumps drivers called from processes
+
+    Note: Once this has been done, you can use either Sophos for Linux (seems to work the best) or ClamAV, ensuring you have updated your patterns with the most recent update:
+    Bash
+
+    clamscan -r --bell -i <DUMPFILEDIR>
+
+Default plugin location: ~/vol-plugins or /home/bdraper/volatility/volatility/plugins
+ProcessInfo
+Bash
+
+vol.py -f ActiveMemory.bin --profile=Win10x64_17134 psinfo -p 2116
+vol.py --plugins="/home/dmauser/volatility/volatility/plugins" -f WindowsMemory.mem --profile=Win7SP1x64 psinfo -p 2408
+
+Analyze Processes
+
+All the commands below use volatility -f <imagename> --profile <profile> (or vol.py -f <imagename> --profile <profile>) as a prefix. The table below describes each option used for the command line:
+Option	Description
+psscan	Shows all running processes, PID, PPID, Time Created, Time Exited
+pstree	Shows all parent processes visually
+malprocfind -x	Shows malicious processes; -x includes closed processes
+malfind	Finds hidden and injected code (you can add --dump-dir=<dir> for quick wins with a virus scanner)
+psslist	Shows name, PPID, started, handle counts, but rootkits are invisible
+dlllist	Shows loaded DLL's; can also be useful for quickly seeing the command line used for a process
+psxview	Compare output to find hidden processes; hidden processes show false in the first 2 columns
+shimcachemem	Pulls the shimcache (Windows application compatibility database) from memory
+autoruns	Scans memory for persistence
+handles -s -t <Any combination of file,key,mutant,event,thread> -p <pid>	Allows you to view all the handles of a given process
+svcsan	Shows Windows services
+threads	Shows threads and loaded DLL's
+memdump -p <pid>	Dumps the memory of a single process
+getsids -p <pid>	Lists the users, groups, permissions, and type of process to ascertain what permissions it's running as or who has launched it
+cmdline -p <pid>	Shows the command line used for an application
+Analyze the System
+
+All the commands below use volatility -f <imagename> --profile <profile> (or vol.py -f <imagename> --profile <profile>) as a prefix. The table below describes each option used for the command line:
+Option	Description
+cmdscan	Shows command history
+consolescan	Shows console information or history
+file-scan	Shows files opened in memory
+dumpregistry -D <outputdirectory>	Dumps the Windows registry from memory
+
+If all else fails, you can also use strings -el <filename> across the image to find a given string with grep, etc.
+Analyze Network
+
+All the commands below use volatility -f <imagename> --profile <profile> (or vol.py -f <imagename> --profile <profile>) as a prefix. The table below describes each option used for the command line:
+Option	Description
+netscan | egrep -i 'CLOSE|ESTABLISHED|OFFSET'	Shows network IP, ports; filter for active and closed TCP connections
+sockets	Shows running network sockets
+conscan	Shows TCP connections
+Code Injection
+
+All the commands below use volatility -f <imagename> --profile <profile> (or vol.py -f <imagename> --profile <profile>) as a prefix. The table below describes each option used for the command line:
+Option	Description
+malfind --dumpdir=<outputdir>	Common YARA rule to dump malware with common IOC's
+ldrmodules -p<pid>	Detect unlinked DLL's and non-memory mapped files
+hollowfind	Detect evidence of known memory hollowing techniques
+threadmap	Detect threads to identify hollowing countermeasures
+SSDT	Identifies hooking kernel modules outside of the norm
+psxview	Review hidden process
+modscan	Loaded drivers and kernel modules
+apihooks -p <pid>	Can show API hooks used by espionage malware or rootkits; see Rootkit-Investigation-Procedures
+MalProcFind
+
+https://github.com/csababarta/volatility_plugins
+Bash
+
+vol.py --plugins="/home/dmauser/volatility/volatility/plugins" -f WindowsMemory.mem --profile=Win7SP1x64 malprocfind
+
+This is such a cool plugin. It checks to see if any system processes are masquerading as legitimate ones. It has 13 tests it conducts looking for, including many of the questions I had listed in the beginning of this blog. The output below (Figure 3) will provide you a true or false for each check. If the check is false it means it failed the check and you might need to look into this a bit further. Again, there can still be false positives.
+
+    Screenshot Placeholder: MalProcFind output table (vol.py --plugins=vol-plugins -f ACME7A-RAM.dd --profile=Win7SP1x86_23418 malprocfind) — drag and drop image here
+
+The plugin will check for the following:
+
+    PID = The right parent process ID
+
+    Name = Process name is correct (not misspelled)
+
+    Path = Process path is correct
+
+    Priority = Right priority
+
+    Cmdline = Command line parameters are correct
+
+    User = Right user (SID)
+
+    Session/Time = Correct Session and time started (Most system processes run in session 0)
+
+    CMD = Was process spawned from the command line?
+
+    Phollow = Does the process show signs of process hollowing? (Will discuss more later)
+
+    SPath = Looks for suspicious paths like temp directory
+
+In addition, it will show a count of unusual processes as well as processes with no parent process. An output is shown below.
+
+    Screenshot Placeholder: Unusual process counts and processes without running parent process output — drag and drop image here
+
+In this output you can see that there are 11 processes without parents. No process should ever grow up without a parent except in some cases such as the system service which does not have a parent process or processes that are spawned from an instance of the smss service or userinit that may have existed and it no longer present. Wininit, csrss, winlogon, and explorer are good examples of that. This leaves that same parentless process we saw earlier on: Firefox.exe (PID 3888). This just adds more evidence we really need to look into that process. You can see there are others that have failed various checks such as svchost that have failed some parameter checks and other processes that may be hollowed out. These processes should be checked out as well.
+Malconfscan
+Bash
+
+Installing vol.py script to /usr/local/bin
+Installed /usr/local/lib/python2.7/dist-packages/volatility-2.6.1-py2.7.egg
+Processing dependencies for volatility==2.6.1
+Finished processing dependencies for volatility==2.6.1
+
+    https://github.com/JPCERTCC/MalConfScan/wiki/how-to-use
+
+    https://github.com/JPCERTCC/MalConfScan/wiki/how-to-install
+
+    https://arief-jr.blogspot.com/2016/02/how-to-fixed-problem-failed-to-import.html
+
+    https://github.com/volatilityfoundation/volatility/wiki/Installation#upgrade-volatility
+
+    https://kalilinuxtutorials.com/malconfscan-extracts-configuration-data-malware/
+
+    https://github.com/JPCERTCC/MalConfScan
+
+Bash
+
+vol.py --plugins="/home/bdraper/volatility/volatility/plugins" malconfscan -f ACME7A-RAM.dd --profile=Win7SP1x86_23418
+
+USNJrnl
+
+Carves a memory image for USNJrnl entries:
+Bash
+
+vol.py --plugins=vol-plugins -f ACME7A-RAM.dd --profile=Win7SP1x86_23418 usnjrnl
+
+LOGFILE
+
+A plugin that carves for and parses $Logfile entries. It will process the following entry types:
+
+    UPDATE FILENAME ALLOCATION (Partial FILENAME Attributes)
+
+    ADD INDEX ENTRY ALLOCATION (INDX Records)
+
+    DELETE INDEX ENTRY ALLOCATION (INDX Records)
+
+    INITIALIZE FILE RECORD SEGMENT (MFT FILE0 Records)
+
+    DEALLOCATE FILE RECORD SEGMENT (MFT FILE0 Records)
+
+Output types: text, body
+Bash
+
+vol.py --plugins=vol-plugins -f ACME7A-RAM.dd --profile=Win7SP1x86_23418 logfile
+
+INDX
+
+A plugin that carves for and parses INDX ($I30) entries.
+
+Output types: text, body
+Extract EVTX File Info
+
+https://github.com/williballenthin/EVTXtract
+
+EVTXtract recovers and reconstructs fragments of EVTX log files from raw binary data, including unallocated space and memory images.
+Bash
+
+evtxtract ./ActiveMemory.bin > ./EvtxExported.xml
+
+Bash
+
+log2timeline.py --parsers "winevtx" -z "UTC" "./VaughnEventlogs.plaso" "./ExtractedEventLogs.xml"
+
+EVTX Extraction Using Memory Dumpfiles
+
+List the EVTX files:
+Bash
+
+vol.py -f ./AnalysisSession2/Audits/Vaughn.img --profile Win10x64_18362 filescan | grep .evtx
+
+    Screenshot Placeholder: vol.py filescan filtered for .evtx on Vaughn.img — drag and drop image here
+
+Dump the target EVTX file:
+Bash
+
+vol.py -f ./AnalysisSession2/Audits/Vaughn.img --profile Win10x64_18362 dumpfiles -O 0x0000d809b46b7210 --name Security -D /pathtofiles/
+
+Extract Network Packets from Memory
+
+Ref: https://github.com/Memoryforensics/carve_packets
+
+[cite: 5]
+
+Can you reformat this to be one big blob of markdown code that I can copy and paste?
+Markdown
+
+# Memory Analysis
+
+## Analysis with MemProcFS
+
+https://github.com/ufrisk/MemProcFS
+
+MemProcFS is an easy and convenient way of viewing physical memory as files in a virtual file system.
+
+Easy trivial point and click memory analysis without the need for complicated command line arguments! Access memory content and artifacts via files in a mounted virtual file system or via a feature rich application library to include in your own projects!
+
+Analyze memory dump files, live memory via DumpIt or WinPMEM, live memory in read-write mode from virtual machines or from PCILeech FPGA hardware devices!
+
+### Windows
+
+Mounting the file system requires the Dokany file system library to be installed. Please download and install the latest version of Dokany version 2 at: https://github.com/dokan-dev/dokany/releases/latest
+
+To capture live memory (without PCILeech FPGA hardware) download DumpIt and start MemProcFS via DumpIt /LIVEKD mode. Alternatively, get WinPMEM by downloading the most recent signed WinPMEM driver and place it alongside MemProcFS - detailed instructions in the LeechCore Wiki.
+
+PCILeech FPGA will require hardware as well as `FTD3XX.dll` to be dropped alongside the MemProcFS binaries. Please check out the LeechCore project for instructions.
+
+### Examples
+
+Start MemProcFS from the command line - possibly by using one of the examples below.
+Or register the memory dump file extension with `MemProcFS.exe` so that the file system is automatically mounted when double-clicking on a memory dump file!
+
+* Mount the memory dump file as default `M:`:
+  ```cmd
+  memprocfs.exe -device c:\temp\win10x64-dump.raw
+
+    Mount the memory dump file as default M: with extra verbosity:
+    DOS
+
+    memprocfs.exe -device c:\temp\win10x64-dump.raw -v
+
+    Mount the memory dump file as default M: and start forensics mode:
+    DOS
+
+    memprocfs.exe -device c:\temp\win10x64-dump.raw -forensic 1
+
+    Mount the memory dump file as default M: and start forensics mode with a yara scan:
+    DOS
+
+    memprocfs.exe -device c:\temp\win10x64-dump.raw -forensic 1 -forensic-yara-rules c:\yara\rules\windows_malware_index.yar
+
+    Mount the memory dump file as /home/pi/mnt/ on Linux:
+    Bash
+
+    ./memprocfs -mount /home/pi/linux -device /dumps/win10x64-dump.raw
+
+    Mount the memory dump file as S::
+    DOS
+
+    memprocfs.exe -mount s -device c:\temp\win10x64-dump.raw
+
+    Mount live target memory, in read-only mode, with WinPMEM driver:
+    DOS
+
+    memprocfs.exe -device pmem
+
+    Mount live target memory, in read/write mode, with PCILeech FPGA memory acquisition device:
+    DOS
+
+    memprocfs.exe -device fpga -memmap auto
+
+    Mount a memory dump with a corresponding page files:
+    DOS
+
+    memprocfs.exe -device unknown-x64-dump.raw -pagefile0 pagefile.sys -pagefile1 swapfile.sys
+
+DOS
+
+memprocfs.exe -mount m -device "F:\CFSR-Exam\Media\CFSR-Certfication-Run-1\ACME7A-192.168.118.219-Run-1\ACME7A-RAM.dd" -v -vv –forensic 4
+
+DOS
+
+c:\forens~1\Memprocfs\memprocfs -mount o -device win7-32-nromanoff-memory-raw -v -forensic 4
+
+MemProcFS-Analyzer
+
+https://github.com/evild3ad/MemProcFS-Analyzer
+
+MemProcFS-Analyzer.ps1 is a PowerShell script utilized to simplify the usage of MemProcFS and to optimize your memory analysis workflow.
+
+MemProcFS - The Memory Process File System by Ulf Frisk
+
+https://github.com/ufrisk/MemProcFS
+Features
+
+    Fast and easy memory analysis!
+
+    You can mount a memory snapshot (Raw Physical Memory Dump or Microsoft Crash Dump) like a disk image and handle the memory compression feature on Windows
+
+    Auto-Install of MemProcFS, AmcacheParser, AppCompatCacheParser, Elasticsearch, entropy, EvtxECmd, ImportExcel, IPinfo CLI, jq, Kibana, lnk_parser, RECmd, SBECmd, xsv, YARA, and Zircolite
+
+    Auto-Update of MemProcFS, AmcacheParser, AppCompatCacheParser, Elasticsearch, entropy, EvtxECmd (incl. Maps), ImportExcel, IPinfo CLI, jq, Kibana, lnk_parser, RECmd, SBECmd, xsv, YARA, and Zircolite
+
+    Update-Info when there's a new version of ClamAV or a new Dokany File System Library Bundle available
+
+    Pagefile Support
+
+    OS Fingerprinting
+
+    Scan w/ Custom YARA rules (incl. 318 rules by e.g. Chronicle and Elastic Security)
+
+    Multi-Threaded scan w/ ClamAV for Windows
+
+    Collection of infected files detected by ClamAV for further analysis (PW: infected)
+
+    Collection of injected modules detected by MemProcFS PE_INJECT for further analysis (PW: infected)
+
+    Extracting IPv4/IPv6
+
+    IP2ASN Mapping and GeoIP w/ IPinfo CLI → Get your token for free at https://ipinfo.io/signup
+
+    Checking for Suspicious Port Numbers
+
+    Process Tree (TreeView) including complete Process Call Chain (Special thanks to Dominik Schmidt)
+
+    Checking Processes for Unusual Parent-Child Relationships and Number of Instances
+
+    Checking Processes for Unusual User Context
+
+    Checking for Process Path Masquerading and Process Name Masquerading (Damerau Levenshtein Distance)
+
+    Web Browser History (Google Chrome, Microsoft Edge and Firefox)
+
+    Extracting Windows Event Log Files and processing w/ EvtxECmd → Timeline Explorer (EZTools by Eric Zimmerman)
+
+    Event Log Overview
+
+    Processing Windows Event Logs w/ Zircolite - A standalone SIGMA-based detection tool for EVTX
+
+    Analyzing extracted Amcache.hve w/ Amcacheparser (EZTools by Eric Zimmerman)
+
+    Analyzing Application Compatibility Cache aka ShimCache w/ AppCompatcacheParser (EZTools by Eric Zimmerman)
+
+    Analyzing Syscache w/ RECmd (EZTools by Eric Zimmerman)
+
+    Analyzing UserAssist Artifacts w/ RECmd (EZTools by Eric Zimmerman)
+
+    Analyzing ShellBags Artifacts w/ RECmd (EZTools by Eric Zimmerman)
+
+    Simple Prefetch View (based on Forensic Timeline)
+
+    Analyzing Auto-Start Extensibility Points (ASEPs) w/ RECmd (EZTools by Eric Zimmerman)
+
+    Analyzing RecentDocs, Office Trusted Document w/ RECmd (EZTools by Eric Zimmerman)
+
+    Analyzing Registry w/ Kroll RECmd Batch File (Kroll Batch File by Andrew Rathbun)
+
+    Analyzing Metadata of Recovered Process Modules (experimental)
+
+    Extracting Windows Shortcut Files (LNK)
+
+    Hunting Malicious Windows Shortcut Files (LNK)
+
+    Integration of PowerShell module ImportExcel by Doug Finke
+
+    CSV output data for analysis w/ Timeline Explorer (e.g. timeline-reverse.csv, findevil.csv, web.csv)
+
+    Collecting Evidence Files (Secure Archive Container → PW: MemProcFS)
+
+    and much more
+
+Download
+
+Download the latest version of MemProcFS-Analyzer from the Releases section.
+Usage
+
+Launch Windows PowerShell (or Windows PowerShell ISE or Visual Studio Code w/ PSVersion: 5.1) as Administrator and open/run MemProcFS-Analyzer.ps1.
+
+    Screenshot Placeholder: Fig 1: Select your Memory Snapshot and select your pagefile.sys (Optional) — drag and drop image here
+
+    Screenshot Placeholder: Fig 2: MemProcFS-Analyzer auto-installs dependencies (First Run) — drag and drop image here
+
+    Screenshot Placeholder: Fig 3: Accept Terms of Use (First Run) — drag and drop image here
+
+    Screenshot Placeholder: Fig 4: If you find MemProcFS useful, please become a sponsor at: https://github.com/sponsors/ufrisk — drag and drop image here
+
+    Screenshot Placeholder: Fig 5: You can investigate the mounted memory dump by exploring drive letter — drag and drop image here
+
+    Screenshot Placeholder: Fig 6: MemProcFS-Analyzer checks for updates (Second Run) — drag and drop image here
+
+    Note: It's recommended to uncomment/disable the "Updater" function after installation. Check out the "Main" in the bottom of the script.
+
+    Screenshot Placeholder: Fig 7: FindEvil feature and additional analytics — drag and drop image here
+
+    Screenshot Placeholder: Fig 8: Processes — drag and drop image here
+
+    Screenshot Placeholder: Fig 9: Running and Exited Processes — drag and drop image here
+
+    Screenshot Placeholder: Fig 10: Process Tree (GUI) — drag and drop image here
+
+    Screenshot Placeholder: Fig 11: Checking Process Tree (to find anomalies) — drag and drop image here
+
+    Screenshot Placeholder: Fig 12: Process Tree: Alert Messages w/ Process Call Chain — drag and drop image here
+
+    Screenshot Placeholder: Fig 13: Process Tree: Properties View → Double-Click on a process or alert message — drag and drop image here
+
+    Screenshot Placeholder: Fig 14: GeoIP w/ IPinfo.io — drag and drop image here
+
+    Screenshot Placeholder: Fig 15: Map IPs w/ IPinfo.io — drag and drop image here
+
+    Screenshot Placeholder: Fig 16: Processing Windows Event Logs (EVTX) — drag and drop image here
+
+    Screenshot Placeholder: Fig 17: Zircolite - A standalone SIGMA-based detection tool for EVTX (Mini-GUI) — drag and drop image here
+
+    Screenshot Placeholder: Fig 18: Processing extracted Amcache.hve → XLSX — drag and drop image here
+
+    Screenshot Placeholder: Fig 19: Processing ShimCache → XLSX — drag and drop image here
+
+    Screenshot Placeholder: Fig 20: Analyze CSV output w/ Timeline Explorer (TLE) — drag and drop image here
+
+    Screenshot Placeholder: Fig 21: ELK Import — drag and drop image here
+
+    Screenshot Placeholder: Fig 22: Happy ELK Hunting! — drag and drop image here
+
+    Screenshot Placeholder: Fig 23: Multi-Threaded ClamAV Scan to help you finding evil! ;-) — drag and drop image here
+
+    Screenshot Placeholder: Fig 24: Press OK to shutdown MemProcFS and Elastisearch/Kibana — drag and drop image here
+
+    Screenshot Placeholder: Fig 25: Secure Archive Container (PW: MemProcFS) — drag and drop image here
+
+Introduction MemProcFS and Memory Forensics
+
+Check out Super Easy Memory Forensics by Hiroshi Suzuki and Hisao Nashiwa.
+Prerequisites
+
+    Download and install the latest Dokany Library Bundle → DokanSetup.exe https://github.com/dokan-dev/dokany/releases/latest
+
+    Download and install the latest .NET 6 Desktop Runtime (Requirement for EZTools) https://dotnet.microsoft.com/en-us/download/dotnet/6.0
+
+    Download and install the latest Windows package of ClamAV. https://www.clamav.net/downloads#otherversions
+
+First Time Set-Up of ClamAV
+
+Launch Windows PowerShell console as Administrator.
+PowerShell
+
+cd "C:\Program Files\ClamAV"
+copy .\conf_examples\freshclam.conf.sample .\freshclam.conf
+copy .\conf_examples\clamd.conf.sample .\clamd.conf
+
+    write.exe .\freshclam.conf → Comment or remove the line that says "Example".
+
+    write.exe .\clamd.conf → Comment or remove the line that says "Example".
+
+https://docs.clamav.net/manual/Usage/Configuration.html#windows
+Optimize ClamAV scan speed performance (30% faster)
+
+Open "C:\Program Files\ClamAV\clamd.conf" with your text editor and search for: "Don't scan files and directories matching regex"
+Plaintext
+
+ExcludePath "\\heaps\\"
+ExcludePath "\\handles\\"
+ExcludePath "\\memmap\\vad-v\\"
+ExcludePath "\\sys\\pool\\"
+
+Additional Setup Steps
+
+    Create your free IPinfo account [approx. 1-2 min] https://ipinfo.io/signup?ref=cli. Open "MemProcFS-Analyzer.ps1" with your text editor, search for "Please insert your Access Token here" and copy/paste your access token.
+
+    Install the NuGet package provider for PowerShell. Check if NuGet is available in the package providers by running the following command:
+    PowerShell
+
+    Get-PackageProvider -ListAvailable
+
+    If NuGet is not installed on your system yet, you have to install it:
+    PowerShell
+
+    Install-PackageProvider -Name NuGet -Force
+
+    Make sure to comment/uncomment (selectively enable or disable) the functions you want to play with (Elasticsearch and ELKImport are disabled by default). Check out the "Main" in the bottom of the script.
+
+Done! 😃
+Notes
+
+    Turn off your antivirus protection temporarily or better exclude your MemProcFS-Analyzer directory from scanning.
+
+    Elasticsearch Tips (add notes as needed)
+
+Volatility
+Quick IOC Wins (Get the files, dump the files, scan the files)
+
+Firstly, make a dump directory:
+Bash
+
+mkdir dump
+
+Conduct the following steps and scan the exported files with AV:
+Order	Command	Description
+1	vol.py -f <imagename> --profile <profile> procdump --dump-dir=<DUMPFILEDIR>	Dumps the running processes
+2	vol.py -f <imagename> --profile <profile> dlldump --dump-dir=<DUMPFILEDIR>	Dumps called DLL's from processes
+3	vol.py -f <imagename> --profile <profile> moddump --dump-dir=<DUMPFILEDIR>	Dumps drivers called from processes
+
+    Note: Once this has been done, you can use either Sophos for Linux (seems to work the best) or ClamAV, ensuring you have updated your patterns with the most recent update:
+    Bash
+
+    clamscan -r --bell -i <DUMPFILEDIR>
+
+Default plugin location: ~/vol-plugins or /home/bdraper/volatility/volatility/plugins
+ProcessInfo
+Bash
+
+vol.py -f ActiveMemory.bin --profile=Win10x64_17134 psinfo -p 2116
+vol.py --plugins="/home/dmauser/volatility/volatility/plugins" -f WindowsMemory.mem --profile=Win7SP1x64 psinfo -p 2408
+
+Analyze Processes
+
+All the commands below use volatility -f <imagename> --profile <profile> (or vol.py -f <imagename> --profile <profile>) as a prefix. The table below describes each option used for the command line:
+Option	Description
+psscan	Shows all running processes, PID, PPID, Time Created, Time Exited
+pstree	Shows all parent processes visually
+malprocfind -x	Shows malicious processes; -x includes closed processes
+malfind	Finds hidden and injected code (you can add --dump-dir=<dir> for quick wins with a virus scanner)
+psslist	Shows name, PPID, started, handle counts, but rootkits are invisible
+dlllist	Shows loaded DLL's; can also be useful for quickly seeing the command line used for a process
+psxview	Compare output to find hidden processes; hidden processes show false in the first 2 columns
+shimcachemem	Pulls the shimcache (Windows application compatibility database) from memory
+autoruns	Scans memory for persistence
+handles -s -t <Any combination of file,key,mutant,event,thread> -p <pid>	Allows you to view all the handles of a given process
+svcsan	Shows Windows services
+threads	Shows threads and loaded DLL's
+memdump -p <pid>	Dumps the memory of a single process
+getsids -p <pid>	Lists the users, groups, permissions, and type of process to ascertain what permissions it's running as or who has launched it
+cmdline -p <pid>	Shows the command line used for an application
+Analyze the System
+
+All the commands below use volatility -f <imagename> --profile <profile> (or vol.py -f <imagename> --profile <profile>) as a prefix. The table below describes each option used for the command line:
+Option	Description
+cmdscan	Shows command history
+consolescan	Shows console information or history
+file-scan	Shows files opened in memory
+dumpregistry -D <outputdirectory>	Dumps the Windows registry from memory
+
+If all else fails, you can also use strings -el <filename> across the image to find a given string with grep, etc.
+Analyze Network
+
+All the commands below use volatility -f <imagename> --profile <profile> (or vol.py -f <imagename> --profile <profile>) as a prefix. The table below describes each option used for the command line:
+Option	Description
+netscan | egrep -i 'CLOSE|ESTABLISHED|OFFSET'	Shows network IP, ports; filter for active and closed TCP connections
+sockets	Shows running network sockets
+conscan	Shows TCP connections
+Code Injection
+
+All the commands below use volatility -f <imagename> --profile <profile> (or vol.py -f <imagename> --profile <profile>) as a prefix. The table below describes each option used for the command line:
+Option	Description
+malfind --dumpdir=<outputdir>	Common YARA rule to dump malware with common IOC's
+ldrmodules -p<pid>	Detect unlinked DLL's and non-memory mapped files
+hollowfind	Detect evidence of known memory hollowing techniques
+threadmap	Detect threads to identify hollowing countermeasures
+SSDT	Identifies hooking kernel modules outside of the norm
+psxview	Review hidden process
+modscan	Loaded drivers and kernel modules
+apihooks -p <pid>	Can show API hooks used by espionage malware or rootkits; see Rootkit-Investigation-Procedures
+MalProcFind
+
+https://github.com/csababarta/volatility_plugins
+Bash
+
+vol.py --plugins="/home/dmauser/volatility/volatility/plugins" -f WindowsMemory.mem --profile=Win7SP1x64 malprocfind
+
+This is such a cool plugin. It checks to see if any system processes are masquerading as legitimate ones. It has 13 tests it conducts looking for, including many of the questions I had listed in the beginning of this blog. The output below (Figure 3) will provide you a true or false for each check. If the check is false it means it failed the check and you might need to look into this a bit further. Again, there can still be false positives.
+
+    Screenshot Placeholder: MalProcFind output table (vol.py --plugins=vol-plugins -f ACME7A-RAM.dd --profile=Win7SP1x86_23418 malprocfind) — drag and drop image here
+
+The plugin will check for the following:
+
+    PID = The right parent process ID
+
+    Name = Process name is correct (not misspelled)
+
+    Path = Process path is correct
+
+    Priority = Right priority
+
+    Cmdline = Command line parameters are correct
+
+    User = Right user (SID)
+
+    Session/Time = Correct Session and time started (Most system processes run in session 0)
+
+    CMD = Was process spawned from the command line?
+
+    Phollow = Does the process show signs of process hollowing? (Will discuss more later)
+
+    SPath = Looks for suspicious paths like temp directory
+
+In addition, it will show a count of unusual processes as well as processes with no parent process. An output is shown below.
+
+    Screenshot Placeholder: Unusual process counts and processes without running parent process output — drag and drop image here
+
+In this output you can see that there are 11 processes without parents. No process should ever grow up without a parent except in some cases such as the system service which does not have a parent process or processes that are spawned from an instance of the smss service or userinit that may have existed and it no longer present. Wininit, csrss, winlogon, and explorer are good examples of that. This leaves that same parentless process we saw earlier on: Firefox.exe (PID 3888). This just adds more evidence we really need to look into that process. You can see there are others that have failed various checks such as svchost that have failed some parameter checks and other processes that may be hollowed out. These processes should be checked out as well.
+Malconfscan
+Bash
+
+Installing vol.py script to /usr/local/bin
+Installed /usr/local/lib/python2.7/dist-packages/volatility-2.6.1-py2.7.egg
+Processing dependencies for volatility==2.6.1
+Finished processing dependencies for volatility==2.6.1
+
+    https://github.com/JPCERTCC/MalConfScan/wiki/how-to-use
+
+    https://github.com/JPCERTCC/MalConfScan/wiki/how-to-install
+
+    https://arief-jr.blogspot.com/2016/02/how-to-fixed-problem-failed-to-import.html
+
+    https://github.com/volatilityfoundation/volatility/wiki/Installation#upgrade-volatility
+
+    https://kalilinuxtutorials.com/malconfscan-extracts-configuration-data-malware/
+
+    https://github.com/JPCERTCC/MalConfScan
+
+Bash
+
+vol.py --plugins="/home/bdraper/volatility/volatility/plugins" malconfscan -f ACME7A-RAM.dd --profile=Win7SP1x86_23418
+
+USNJrnl
+
+Carves a memory image for USNJrnl entries:
+Bash
+
+vol.py --plugins=vol-plugins -f ACME7A-RAM.dd --profile=Win7SP1x86_23418 usnjrnl
+
+LOGFILE
+
+A plugin that carves for and parses $Logfile entries. It will process the following entry types:
+
+    UPDATE FILENAME ALLOCATION (Partial FILENAME Attributes)
+
+    ADD INDEX ENTRY ALLOCATION (INDX Records)
+
+    DELETE INDEX ENTRY ALLOCATION (INDX Records)
+
+    INITIALIZE FILE RECORD SEGMENT (MFT FILE0 Records)
+
+    DEALLOCATE FILE RECORD SEGMENT (MFT FILE0 Records)
+
+Output types: text, body
+Bash
+
+vol.py --plugins=vol-plugins -f ACME7A-RAM.dd --profile=Win7SP1x86_23418 logfile
+
+INDX
+
+A plugin that carves for and parses INDX ($I30) entries.
+
+Output types: text, body
+Extract EVTX File Info
+
+https://github.com/williballenthin/EVTXtract
+
+EVTXtract recovers and reconstructs fragments of EVTX log files from raw binary data, including unallocated space and memory images.
+Bash
+
+evtxtract ./ActiveMemory.bin > ./EvtxExported.xml
+
+Bash
+
+log2timeline.py --parsers "winevtx" -z "UTC" "./VaughnEventlogs.plaso" "./ExtractedEventLogs.xml"
+
+EVTX Extraction Using Memory Dumpfiles
+
+List the EVTX files:
+Bash
+
+vol.py -f ./AnalysisSession2/Audits/Vaughn.img --profile Win10x64_18362 filescan | grep .evtx
+
+    Screenshot Placeholder: vol.py filescan filtered for .evtx on Vaughn.img — drag and drop image here
+
+Dump the target EVTX file:
+Bash
+
+vol.py -f ./AnalysisSession2/Audits/Vaughn.img --profile Win10x64_18362 dumpfiles -O 0x0000d809b46b7210 --name Security -D /pathtofiles/
+
+Extract Network Packets from Memory
+
+Ref: https://github.com/Memoryforensics/carve_packets
+
+  Launch Windows PowerShell (or Windows PowerShell ISE or Visual Studio Code w/ PSVersion: 5.1) as Administrator and open/run MemProcFS-Analyzer.ps1.<br>
+  <img width="981" height="459" alt="image" src="https://github.com/user-attachments/assets/bad93f85-8c3a-4f59-86a5-0edd7b748100" /><br>
+  <img width="1039" height="1100" alt="image" src="https://github.com/user-attachments/assets/7c9f43c4-413e-4964-a527-b6a79c9c9861" /><br>
+  <img width="588" height="556" alt="image" src="https://github.com/user-attachments/assets/86d0387b-41da-4fa9-8e08-48b145fd6847" /><br>
+  <img width="1039" height="725" alt="image" src="https://github.com/user-attachments/assets/2b8d5f46-7e75-445d-8d5a-d7dfce1ece1f" /><br>
+  
+
+
 
