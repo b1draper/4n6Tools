@@ -644,8 +644,8 @@ Notes
 
     Elasticsearch Tips (add notes as needed)
 
-Volatility
-Quick IOC Wins (Get the files, dump the files, scan the files)
+## Volatility Quick IOC Wins 
+(Get the files, dump the files, scan the files)
 
 Firstly, make a dump directory:
 Bash
