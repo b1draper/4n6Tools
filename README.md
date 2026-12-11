@@ -25,7 +25,7 @@ The best way to use the document is to “search” for key terms relating to wh
 | 8. [Open-VM-Tools](#open-vm-tools) | 18. [Password brute forcing with Hydra](#password-brute-forcing-with-hydra) |
 | 9. [How to Mount Network Locations](#how-to-mount-network-locations) | 19. [Linux Changing File Permissions using Chmod](#linux-changing-file-permissions-using-chmod) |
 | 10. [Setting Time In Linux](#setting-time-in-linux) | 20. [Linux Changing File Ownership using Chown](#linux-changing-file-ownership-using-chown) |
-| 21. [Memory Analysis](#memory-analysis)
+| 21. [Memory Analysis](#memory-analysis)             | 22. [Volatility Quick IOC Wins] (#volatility-quick-ioc-wins)
 ---
 
 Several of the tools listed below reference using relative paths for the command syntax. To make the reference syntax function at a command prompt the Windows path statement needs to be modified to include these additional directory search locations. As a shortcut the PATH statement can be modified at the command prompt as shown below.
@@ -935,7 +935,7 @@ MemProcFS - The Memory Process File System by Ulf Frisk
 https://github.com/ufrisk/MemProcFS
 Features
 
-    Fast and easy memory analysis!
+## Fast and easy memory analysis!
 
     You can mount a memory snapshot (Raw Physical Memory Dump or Microsoft Crash Dump) like a disk image and handle the memory compression feature on Windows
 
@@ -1128,7 +1128,7 @@ Notes
 
     Elasticsearch Tips (add notes as needed)
 
-Volatility
+# Volatility
 Quick IOC Wins (Get the files, dump the files, scan the files)
 
 Firstly, make a dump directory:
